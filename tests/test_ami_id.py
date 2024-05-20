@@ -9,8 +9,9 @@ from src.ami_id.index import create
 
 
 @pytest.fixture(autouse=True)
-def set_aws_region_env():
-    os.environ["AWS_REGION"] = "us-east-1"
+def set_aws_region(monkeypatch):
+    # Set AWS_REGION environment variable for the duration of the test
+    monkeypatch.setenv("AWS_REGION", "us-east-1")
 
 
 @mock_aws
