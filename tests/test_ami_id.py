@@ -1,17 +1,10 @@
 import json
-import os
 
 import boto3
 import pytest
 from moto import mock_aws
 
 from src.ami_id.index import create
-
-
-@pytest.fixture(autouse=True)
-def set_aws_region(monkeypatch):
-    # Set AWS_REGION environment variable for the duration of the test
-    monkeypatch.setenv("AWS_REGION", "us-east-1")
 
 
 @mock_aws
