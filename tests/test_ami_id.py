@@ -1,4 +1,5 @@
 import json
+import os
 
 import boto3
 import pytest
@@ -7,9 +8,14 @@ from moto import mock_aws
 from src.ami_id.index import create
 
 
+@pytest.fixture(autouse=True)
+def set_aws_region_env():
+    os.environ["AWS_REGION"] = "us-east-1"
+
+
 @mock_aws
 def test_create_happy_path():
-    ec2 = boto3.client("ec2", region_name="us-east-1")
+    ec2 = boto3.client("ec2")
 
     response = ec2.register_image(
         Name="TestImage",
