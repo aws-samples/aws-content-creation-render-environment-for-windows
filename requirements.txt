@@ -1,9 +1,10 @@
 awscli
+aws-sam-cli
 boto3
 bump2version
 cfn-lint
-pre-commit
-aws-sam-cli
+crhelper
 moto[ec2]
+pre-commit
 pytest
 pytest-cov
