@@ -34,17 +34,28 @@ repos:
     hooks:
       - id: cfn-python-lint
         name: AWS CloudFormation Linter
-        files: \.(template)$
+        files: ./.*\.template$
+
+  - repo: https://github.com/stelligent/cfn_nag
+    rev: v0.8.10
+    hooks:
+      - id: cfn-nag
+        entry: cfn_nag
+        language: ruby
+        args:
+          - --ignore-fatal
+          - --deny-list-path=cfn_nag_denylist.yaml
+        files: ./.*\.template$
 
   - repo: https://github.com/aws-cloudformation/rain
     rev: v1.2.0
     hooks:
       - id: cfn-format
-        files: \.template$
+        files: ./.*\.template$
 
-  # Python
+# Python
   - repo: https://github.com/pycqa/pylint
-    rev: v3.0.0a6
+    rev: v3.0.3
     hooks:
       - id: pylint
         args:
@@ -52,12 +63,12 @@ repos:
           - --disable=E0401
 
   - repo: https://github.com/psf/black
-    rev: 23.3.0
+    rev: 23.12.1
     hooks:
       - id: black
 
   - repo: https://github.com/PyCQA/isort
-    rev: 5.12.0
+    rev: 5.13.2
     hooks:
       - id: isort
         args: ["--profile", "black"]

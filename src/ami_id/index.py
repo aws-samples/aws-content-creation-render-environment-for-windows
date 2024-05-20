@@ -20,6 +20,11 @@ def create(event, context):
     ec2_client = boto3.client("ec2")
     response = ec2_client.describe_images(Filters=filters, Owners=[owner_id])
     images = sorted(response["Images"], key=lambda x: x["CreationDate"], reverse=True)
+
+    if not images:
+        logger.error("No AMI found with the given filters and owner ID")
+        raise RuntimeError("No AMI found")
+
     latest_ami_id = images[0]["ImageId"]
 
     return latest_ami_id

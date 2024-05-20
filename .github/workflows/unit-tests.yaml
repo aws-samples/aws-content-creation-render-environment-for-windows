@@ -35,3 +35,5 @@ jobs:
       run: make cfn-lint
     - name: CloudFormation nag test
       run: make cfn-nag
+    - name: Run pytest
+      run: make test-unit

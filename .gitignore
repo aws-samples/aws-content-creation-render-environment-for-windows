@@ -4,6 +4,7 @@
 certs
 /cfn/packaged.template
 /src/layers/PythonLayer/python/
+.idea
 
 ### VirtualEnv template
 # Virtualenv
