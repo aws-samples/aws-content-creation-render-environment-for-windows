@@ -1,5 +1,6 @@
 import json
 import logging
+import os
 
 import boto3
 from crhelper import CfnResource
@@ -13,11 +14,12 @@ def create(event, context):
     logger.info("Got Create")
 
     properties = event.get("ResourceProperties", {})
+    aws_region = os.environ["AWS_REGION"]
     owner_id = properties.get("OWNER_ID")
     filters_string = properties.get("FILTERS")
     filters = json.loads(filters_string)
 
-    ec2_client = boto3.client("ec2")
+    ec2_client = boto3.client("ec2", region_name=aws_region)
     response = ec2_client.describe_images(Filters=filters, Owners=[owner_id])
     images = sorted(response["Images"], key=lambda x: x["CreationDate"], reverse=True)
 

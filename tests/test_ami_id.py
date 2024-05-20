@@ -15,7 +15,7 @@ def set_aws_region_env():
 
 @mock_aws
 def test_create_happy_path():
-    ec2 = boto3.client("ec2")
+    ec2 = boto3.client("ec2", region_name="us-east-1")
 
     response = ec2.register_image(
         Name="TestImage",
