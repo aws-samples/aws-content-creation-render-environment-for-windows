@@ -18,7 +18,7 @@ def create(event, context):
     properties = event.get("ResourceProperties", {})
     fsx_id = properties.get("FSxFileSystemId")
 
-    dns_name, private_ip = _fsx_describe_file_systems(fsx_id)
+    dns_name, private_ip = describe_file_systems(fsx_id)
 
     helper.Data.update({"FSxDNSName": dns_name, "FSxPrivateIP": private_ip})
 
@@ -37,7 +37,7 @@ def handler(event, context):
     helper(event, context)
 
 
-def _fsx_describe_file_systems(fsx_id):
+def describe_file_systems(fsx_id):
     response = fsx.describe_file_systems(
         FileSystemIds=[
             fsx_id,
