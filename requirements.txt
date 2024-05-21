@@ -1,6 +1,10 @@
 awscli
+aws-sam-cli
 boto3
 bump2version
-cfn_lint
+cfn-lint
+crhelper
+moto[ec2]
 pre-commit
-aws-sam-cli
+pytest
+pytest-cov

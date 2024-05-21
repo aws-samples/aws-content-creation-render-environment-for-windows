@@ -67,6 +67,9 @@ venv/bin/activate: requirements.txt
 test:
 	venv/bin/pre-commit run --all-files
 
+test-unit:
+	@pytest
+
 cfn-lint:
 	@cfn-lint
 
